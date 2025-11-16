@@ -1,0 +1,150 @@
+### Task Manager API Test Requests
+### Bu dosya Visual Studio Code veya Visual Studio'da HTTP dosyası olarak kullanılabilir
+### REST Client extension'ı yüklü olmalı
+
+@TaskManager.Api_HostAddress = http://localhost:5062
+@TaskManager.Api_HttpsAddress = https://localhost:7269
+
+### ============================================
+### GET TESTLERİ
+### ============================================
+
+### 1. Tüm Task'ları Getir
+GET {{TaskManager.Api_HostAddress}}/api/tasks
+Accept: application/json
+
+### 2. ID ile Task Getir (Geçerli ID - önce bir task oluşturun)
+GET {{TaskManager.Api_HostAddress}}/api/tasks/1
+Accept: application/json
+
+### 3. ID ile Task Getir (Geçersiz ID - 404 testi)
+GET {{TaskManager.Api_HostAddress}}/api/tasks/999
+Accept: application/json
+
+### ============================================
+### POST TESTLERİ
+### ============================================
+
+### 4. Yeni Task Oluştur - Minimum Alanlar
+POST {{TaskManager.Api_HostAddress}}/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "İlk Task'ım"
+}
+
+### 5. Yeni Task Oluştur - Tüm Alanlar
+POST {{TaskManager.Api_HostAddress}}/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Önemli Toplantı",
+  "description": "Müşteri ile yapılacak önemli bir toplantı. Sunum hazırlığı yapılmalı.",
+  "dueDate": "2024-12-15T14:00:00Z"
+}
+
+### 6. Yeni Task Oluştur - Günlük Task
+POST {{TaskManager.Api_HostAddress}}/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Kahvaltı yap",
+  "description": "Sağlıklı bir kahvaltı hazırla",
+  "dueDate": "2024-11-18T08:00:00Z"
+}
+
+### 7. Yeni Task Oluştur - İş Task'ı
+POST {{TaskManager.Api_HostAddress}}/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Proje sunumu hazırla",
+  "description": "Müşteri sunumu için PowerPoint hazırlığı",
+  "dueDate": "2024-11-20T10:00:00Z"
+}
+
+### 8. Yeni Task Oluştur - Sadece Açıklama (Validation Testi - 400 beklenir)
+POST {{TaskManager.Api_HostAddress}}/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "description": "Sadece açıklama var, title yok - bu hata vermeli"
+}
+
+### 9. Yeni Task Oluştur - Çok Uzun Title (Validation Testi - 400 beklenir)
+POST {{TaskManager.Api_HostAddress}}/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Bu çok uzun bir title örneği. 200 karakterden fazla olmalı. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+}
+
+### ============================================
+### PUT TESTLERİ (Güncelleme)
+### ============================================
+
+### 10. Task Güncelle - Tüm Alanlar
+PUT {{TaskManager.Api_HostAddress}}/api/tasks/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Güncellenmiş Task Başlığı",
+  "description": "Güncellenmiş açıklama",
+  "isCompleted": true,
+  "dueDate": "2024-12-20T15:00:00Z"
+}
+
+### 11. Task Güncelle - Kısmi Güncelleme (Sadece Title)
+PUT {{TaskManager.Api_HostAddress}}/api/tasks/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Sadece başlık güncellendi"
+}
+
+### 12. Task Güncelle - Sadece Tamamlanma Durumu
+PUT {{TaskManager.Api_HostAddress}}/api/tasks/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "isCompleted": true
+}
+
+### ============================================
+### DELETE TESTLERİ
+### ============================================
+
+### 13. Task Sil
+DELETE {{TaskManager.Api_HostAddress}}/api/tasks/1
+Accept: application/json
+
+### 14. Olmayan Task Sil (404 testi)
+DELETE {{TaskManager.Api_HostAddress}}/api/tasks/999
+Accept: application/json
+
+### ============================================
+### HTTPS TESTLERİ (Eğer HTTPS kullanıyorsanız)
+### ============================================
+
+### 15. HTTPS ile Tüm Task'ları Getir
+GET {{TaskManager.Api_HttpsAddress}}/api/tasks
+Accept: application/json
+
+### 16. HTTPS ile Yeni Task Oluştur
+POST {{TaskManager.Api_HttpsAddress}}/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "HTTPS ile oluşturulan task",
+  "description": "Bu task HTTPS üzerinden oluşturuldu"
+}
